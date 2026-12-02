@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RepoGhost: the virtual pet that lives off your repo</title>
+  <meta name="description" content="The 1996 virtual pet, resurrected as a ghost that feeds on your GitHub repository's health." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1>Repo<span>Ghost</span></h1>
+    <p class="tagline">The 1996 virtual pet, resurrected. It lives off your repository's health.</p>
+  </header>
+
+  <main>
+    <form id="summon" class="summon" autocomplete="off">
+      <label for="repo-input" class="sr-only">GitHub repository</label>
+      <input id="repo-input" name="repo" placeholder="owner/repo or GitHub URL" spellcheck="false" required />
+      <button type="submit">Summon</button>
+    </form>
+    <p class="examples">Try:
+      <button type="button" data-repo="facebook/react">facebook/react</button>
+      <button type="button" data-repo="kirodotdev/Kiro">kirodotdev/Kiro</button>
+      <button type="button" data-repo="moment/moment">moment/moment</button>
+      <button type="button" data-repo="request/request">request/request</button>
+    </p>
+
+    <details class="token">
+      <summary>Hit GitHub's rate limit? Add a token</summary>
+      <p>Without a token GitHub allows 60 requests per hour per network (about 15 ghosts).
+        A <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+        with no extra permissions raises that to 5,000. It is stored only in this browser and sent only to api.github.com.</p>
+      <form id="token-form" class="token-form">
+        <input id="token-input" type="password" placeholder="github_pat_…" autocomplete="off" />
+        <button type="submit">Save</button>
+        <button type="button" id="token-clear">Remove</button>
+      </form>
+    </details>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <div class="device">
+        <div class="screen">
+          <div id="ghost" class="ghost"></div>
+          <p id="state-label" class="state-label"></p>
+        </div>
+        <div class="device-buttons">
+          <a id="btn-feed" class="dbtn" target="_blank" rel="noopener" title="Open commits: feed me a commit">Feed</a>
+          <a id="btn-heal" class="dbtn" target="_blank" rel="noopener" title="Open the oldest untouched issues">Heal</a>
+          <a id="btn-calm" class="dbtn" target="_blank" rel="noopener" title="Open CI runs">Calm</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><a id="repo-link" target="_blank" rel="noopener"></a></h2>
+        <p id="repo-desc" class="repo-desc"></p>
+
+        <ul class="meters">
+          <li><span class="mname">Satiety</span><meter id="m-satiety" min="0" max="100" low="40" high="70" optimum="100"></meter><b id="v-satiety"></b><small id="d-satiety"></small></li>
+          <li><span class="mname">Mood</span><meter id="m-mood" min="0" max="100" low="40" high="70" optimum="100"></meter><b id="v-mood"></b><small id="d-mood"></small></li>
+          <li><span class="mname">Health</span><meter id="m-health" min="0" max="100" low="40" high="70" optimum="100"></meter><b id="v-health"></b><small id="d-health"></small></li>
+          <li class="spirit"><span class="mname">Spirit</span><meter id="m-spirit" min="0" max="100" low="40" high="70" optimum="100"></meter><b id="v-spirit"></b><small>40% satiety + 30% mood + 30% health</small></li>
+        </ul>
+
+        <h3>Haunting log</h3>
+        <ol id="log" class="log"></ol>
+
+        <button id="share" type="button" class="share">Copy link to this ghost</button>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>How the ghost decides</h2>
+      <dl>
+        <dt>Satiety</dt><dd>Days since the last push and commits in the last 30 days. Commits are food.</dd>
+        <dt>Mood</dt><dd>The last 10 GitHub Actions runs on the default branch. The latest run counts double.</dd>
+        <dt>Health</dt><dd>Share of open issues and PRs untouched for 90+ days, plus the size of the backlog.</dd>
+        <dt>Departed</dt><dd>Archived, or no push for over a year. The ghost has moved on.</dd>
+      </dl>
+      <h2>Keep a ghost in your Kiro workspace</h2>
+      <p>Copy <code>tools/ghost-local.js</code> and <code>src/vitals.js</code> into your project and add this Kiro hook.
+        Each new Kiro session starts with your local repo's ghost telling the agent how it feels.</p>
+      <pre><code>.kiro/hooks/repoghost-greeting.json
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "RepoGhost greeting",
+    "trigger": "SessionStart",
+    "action": { "type": "command", "command": "node tools/ghost-local.js" }
+  }]
+}</code></pre>
+    </section>
+  </main>
+
+  <footer>Built with Kiro for Kiroween 2026 · <a href="https://github.com/" id="source-link" target="_blank" rel="noopener">Source</a> · Uses the public GitHub API, no login, nothing stored but a 10-minute cache.</footer>
+
+  <script src="src/vitals.js"></script>
+  <script src="src/github.js"></script>
+  <script src="src/ghost.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "repoghost",
+  "version": "1.0.0",
+  "description": "A Tamagotchi-style ghost that lives off your repository's health. Kiroween 2026, Resurrection category.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.js",
+    "ghost": "node tools/ghost-local.js"
+  },
+  "devDependencies": {
+    "fast-check": "2.23.2"
+  }
+}
