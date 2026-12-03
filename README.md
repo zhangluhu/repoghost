@@ -7,8 +7,9 @@ Type any public GitHub repository and summon its ghost. Commits feed it, green C
 it, and a rotting issue backlog makes it sick. Neglect a project for a year, or archive
 it, and the ghost departs, leaving a tombstone.
 
-- Live demo: `https://<your-github-user>.github.io/repoghost/`
-- Example: `?repo=facebook/react`, `?repo=request/request`
+- Live demo: https://zhangluhu.github.io/repoghost/
+- Examples: [facebook/react](https://zhangluhu.github.io/repoghost/?repo=facebook/react),
+  [request/request](https://zhangluhu.github.io/repoghost/?repo=request/request)
 
 ## Why
 Repository health is invisible until it hurts: the last commit was months ago, CI has
