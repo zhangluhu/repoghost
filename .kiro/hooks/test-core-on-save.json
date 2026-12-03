@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests when the scoring core changes",
+      "trigger": "PostFileSave",
+      "description": "Runs unit and property-based tests whenever src/vitals.js or a test file is saved, so the ghost's math never regresses.",
+      "matcher": "(src[\\\\/]vitals\\.js|test[\\\\/].*\\.js)$",
+      "action": {
+        "type": "command",
+        "command": "npm test",
+        "timeout": 120
+      }
+    }
+  ]
+}
